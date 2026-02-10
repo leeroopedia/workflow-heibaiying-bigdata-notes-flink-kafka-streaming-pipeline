@@ -1,0 +1,10 @@
+# Core dependencies
+apache-flink>=1.17.0
+apache-flink-libraries>=1.17.0
+pyyaml>=6.0
+
+# Optional: for JDBC sink to MySQL
+# mysql-connector-python>=8.0
+
+# Development / Testing
+# pytest>=7.0

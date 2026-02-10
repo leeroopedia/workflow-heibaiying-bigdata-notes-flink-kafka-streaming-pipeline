@@ -1,0 +1,31 @@
+# Flink Kafka Streaming Pipeline Configuration
+# Adjust these settings for your environment.
+
+# --- Kafka Source ---
+kafka:
+  source:
+    bootstrap_servers: "localhost:9092"
+    topic: "flink-stream-in-topic"
+    group_id: "flink-consumer-group"
+  sink:
+    bootstrap_servers: "localhost:9092"
+    topic: "flink-stream-out-topic"
+
+# --- Flink Environment ---
+flink:
+  parallelism: 1
+  checkpoint_interval_ms: 60000
+  job_name: "Flink Kafka Streaming Pipeline"
+
+# --- JDBC Sink (optional, for database output) ---
+jdbc:
+  url: "jdbc:mysql://localhost:3306/employees"
+  username: "root"
+  password: "password"
+  table_name: "emp"
+  columns: "name,age,birthday"
+
+# --- State Management ---
+state:
+  threshold: 100
+  number_of_times: 3
